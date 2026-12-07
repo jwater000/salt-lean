@@ -4,7 +4,7 @@ import Mathlib
 # 대상 2a: 빛원뿔 조건에서 χₛ = 1, β₂ = 1/2, δ₂ = 1/4 − Λₛ/8
 
 원고: 『물리학에 시공간은 없다』 24장 5.3절, 25장 4.1절, 27장 6.3절.
-계산 노트: `principleofphysics/docs/calc-null-cone-raychaudhuri-salt-2026-12-01.md` 2.2~2.3절.
+SymPy 검산: 이 저장소의 `sympy/verify_salt_null_raychaudhuri.py`.
 
 정적 등방 유효 계량 ds² = −A(r)² dt² + B(r)² (dr² + r² dΩ²) (c = 1)에서
 u = m/r (m = GM/c²),
@@ -17,8 +17,8 @@ u = m/r (m = GM/c²),
    도함수는 mathlib의 `HasDerivAt`으로 검증한다.
 
 ## 범위 밖(가정으로 둔 것)
-- 계량에서 정확 수축식 `Rrad`, `Rtan`을 끌어내는 리치 텐서 계산. SymPy 결과(계산 노트 2.2절)를 그대로 쓴다.
-- 정확 수축식을 u로 전개해 차수별 계수 `rad1`·`tan1`·`rad2`·`tan2`·`rad3`·`tan3`를 얻는 단계. SymPy 결과(계산 노트 2.3절 표)를 그대로 쓴다.
+- 계량에서 정확 수축식 `Rrad`, `Rtan`을 끌어내는 리치 텐서 계산. SymPy 결과(`sympy/verify_salt_null_raychaudhuri.py`)를 그대로 쓴다.
+- 정확 수축식을 u로 전개해 차수별 계수 `rad1`·`tan1`·`rad2`·`tan2`·`rad3`·`tan3`를 얻는 단계. SymPy 결과(같은 스크립트)를 그대로 쓴다.
 - 두 물리 가정. 이 파일에서는 정리의 가설로 드러난다.
   (P1) 1PN 차수(r⁻³)에는 어떤 정적 장의 에너지도 기여하지 않는다. → `rad1 = 0`, `tan1 = 0`
   (P2) 정적 구대칭 상태장의 에너지는 접선 영벡터 수축에 0을 준다. → `tan2 = 0`
@@ -31,7 +31,7 @@ namespace SaltLean.NullCone
 
 /-! ## 1부: 차수별 계수 조건에서 PPN 계수 유도 -/
 
-/-- 방사형 수축의 1PN 계수(곱해진 GM/(c²r³) 단위). 계산 노트 2.3절 표. -/
+/-- 방사형 수축의 1PN 계수(곱해진 GM/(c²r³) 단위). SymPy 스크립트 출력. -/
 def rad1 (χ : ℝ) : ℝ := -2 * (χ - 1)
 /-- 접선형 수축의 1PN 계수. -/
 def tan1 (χ : ℝ) : ℝ := χ - 1
@@ -158,13 +158,13 @@ theorem hasDerivAt_B1 (hr : r ≠ 0) : HasDerivAt (B1 m) (B2 m r) r := by
 
 end Derivatives
 
-/-- 방사형 영벡터 리치 수축의 정확식(계산 노트 2.2절, SymPy).
+/-- 방사형 영벡터 리치 수축의 정확식(SymPy).
 인자: 반지름 r, A, A′, B, B′, B″의 값. -/
 noncomputable def Rrad (r a a1 b b1 b2 : ℝ) : ℝ :=
   -2 * b2 / b ^ 3 + 2 * b1 ^ 2 / b ^ 4 + 2 * a1 * b1 / (a * b ^ 3) - 2 * b1 / (r * b ^ 3)
     + 2 * a1 / (r * a * b ^ 2)
 
-/-- 접선형 영벡터 리치 수축의 정확식(계산 노트 2.2절, SymPy).
+/-- 접선형 영벡터 리치 수축의 정확식(SymPy).
 인자: 반지름 r, A, A′, A″, B, B′, B″의 값. -/
 noncomputable def Rtan (r a a1 a2 b b1 b2 : ℝ) : ℝ :=
   (r * b * a2 - r * a * b2 + b * a1 - 3 * a * b1) / (r * a * b ^ 3)

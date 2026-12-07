@@ -1,9 +1,12 @@
 # salt-lean
 
+[![Lean build](https://github.com/jwater000/salt-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/jwater000/salt-lean/actions/workflows/lean.yml)
+
 『물리학에 시공간은 없다』(SALT 이론)의 핵심 유도 두 개를 Lean 4로 기계 검증한 저장소다.
 
 - Lean `v4.36.0`, mathlib `v4.36.0`
 - 재현: `lake exe cache get && lake build`
+- Lean이 검증하지 않은 단계(리치 수축식과 그 급수 계수)의 SymPy 검산: `python sympy/verify_salt_null_raychaudhuri.py`
 - `sorry`·`axiom` 없음. 정리들은 Lean 표준 공리(propext, Classical.choice, Quot.sound)만 쓴다(`#print axioms`로 확인).
 
 ## 무엇을 증명했나
@@ -36,7 +39,7 @@
 
 범위 밖, 곧 가정으로 둔 것:
 
-- 계량에서 리치 수축식을 끌어내는 계산과, 그 식을 u로 전개한 차수별 계수. SymPy 결과를 정의로 옮겼다(`principleofphysics/docs/calc-null-cone-raychaudhuri-salt-2026-12-01.md` 2.2~2.3절, `audit/null_cone_check/verify_salt_null_raychaudhuri.py`).
+- 계량에서 리치 수축식을 끌어내는 계산과, 그 식을 u로 전개한 차수별 계수. SymPy 결과를 정의로 옮겼다(`sympy/verify_salt_null_raychaudhuri.py`로 재현).
 - 물리 가정 두 개. 정리의 가설로 드러난다.
   - (P1) 1PN 차수에는 정적 장의 에너지가 기여하지 않는다.
   - (P2) 정적 상태장의 에너지는 접선 영벡터 수축에 0을 준다.
