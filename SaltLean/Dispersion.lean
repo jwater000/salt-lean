@@ -106,7 +106,10 @@ theorem diffusive_no_real_wave (M n0 V2 Kn k ω : ℝ)
   rw [Matrix.exists_mulVec_eq_zero_iff, diffusiveMatrix, Matrix.det_fin_two_of] at hmode
   simp only [zero_mul, sub_zero] at hmode
   rcases mul_eq_zero.mp hmode with h | h
-  · have := congrArg Complex.im h; simpa using this
-  · have := congrArg Complex.im h; simpa using this
+  · have := congrArg Complex.im h
+    rw [Complex.add_im, Complex.ofReal_im, Complex.zero_im] at this
+    simpa using this
+  · have := congrArg Complex.im h
+    simpa using this
 
 end SaltLean.Dispersion

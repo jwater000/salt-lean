@@ -114,27 +114,30 @@ theorem hasDerivAt_A (h : 2 * r + m ≠ 0) : HasDerivAt (A m) (A1 m r) r := by
     simpa using ((hasDerivAt_id r).const_mul 2).sub_const m
   have := hn.div (hasDerivAt_lin m r) h
   convert this using 1
-  simp only [A1]
-  field_simp
-  ring
+  · funext x; simp only [A, Pi.div_apply]
+  · simp only [A1]
+    field_simp
+    ring
 
 theorem hasDerivAt_A1 (h : 2 * r + m ≠ 0) : HasDerivAt (A1 m) (A2 m r) r := by
   have := (hasDerivAt_const r (4 * m)).div ((hasDerivAt_lin m r).pow 2) (pow_ne_zero 2 h)
   convert this using 1
-  simp only [A2]
-  norm_num
-  field_simp
-  ring
+  · funext x; simp only [A1, Pi.div_apply, Pi.pow_apply]
+  · simp only [A2]
+    norm_num
+    field_simp
+    ring
 
 theorem hasDerivAt_B (hr : r ≠ 0) : HasDerivAt (B m) (B1 m r) r := by
   have hd : HasDerivAt (fun x : ℝ => 4 * x ^ 2) (4 * (2 * r)) r := by
     simpa using ((hasDerivAt_id r).pow 2).const_mul 4
   have := ((hasDerivAt_lin m r).pow 2).div hd (mul_ne_zero (by norm_num) (pow_ne_zero 2 hr))
   convert this using 1
-  simp only [B1]
-  norm_num
-  field_simp
-  ring
+  · funext x; simp only [B, Pi.div_apply, Pi.pow_apply]
+  · simp only [B1]
+    norm_num
+    field_simp
+    ring
 
 theorem hasDerivAt_B1 (hr : r ≠ 0) : HasDerivAt (B1 m) (B2 m r) r := by
   have hn : HasDerivAt (fun x : ℝ => -(m * (2 * x + m))) (-(m * 2)) r :=
@@ -143,9 +146,10 @@ theorem hasDerivAt_B1 (hr : r ≠ 0) : HasDerivAt (B1 m) (B2 m r) r := by
     simpa using ((hasDerivAt_id r).pow 3).const_mul 2
   have := hn.div hd (mul_ne_zero (by norm_num) (pow_ne_zero 3 hr))
   convert this using 1
-  simp only [B2]
-  field_simp
-  ring
+  · funext x; simp only [B1, Pi.div_apply]
+  · simp only [B2]
+    field_simp
+    ring
 
 end Derivatives
 
