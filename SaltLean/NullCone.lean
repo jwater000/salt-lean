@@ -53,6 +53,10 @@ def tan3 (χ β₂ δ₂ a₃ c₃ : ℝ) : ℝ :=
 theorem chi_eq_one {χ : ℝ} (h : rad1 χ = 0) : χ = 1 := by
   unfold rad1 at h; linarith
 
+/-- 접선 조건만으로도 같은 결론이 나온다. -/
+theorem chi_eq_one_of_tan {χ : ℝ} (h : tan1 χ = 0) : χ = 1 := by
+  unfold tan1 at h; linarith
+
 /-- **2PN.** 가정 (P1), (P2)와 방사 2PN 수축 = Λₛ 아래
 χₛ = 1, β₂ = 1/2(PPN β = 1), δ₂ = 1/4 − Λₛ/8 이다. -/
 theorem ppn_coefficients {χ β₂ δ₂ Λ : ℝ}
@@ -71,7 +75,8 @@ theorem beta_ppn_eq_one {β₂ : ℝ} (h : β₂ = 1 / 2) : 1 / 2 + β₂ = 1 :=
   rw [h]; norm_num
 
 /-- **진공 3PN.** 매듭 바깥이 완전한 진공(Λₛ = 0, 3PN 수축도 0)이면
-a₃ = −1/4, c₃ = 0, 곧 등방 슈바르츠실트 계수다. -/
+a₃ = −1/4, c₃ = 0 이다. 이 값이 등방 슈바르츠실트 A, B의 u³ 계수와 같다는 대응(A = 1 − u + u²/2 − u³/4 + …,
+B = 1 + u + u²/4)은 이 파일 밖의 급수 전개(SymPy)다. -/
 theorem vacuum_3pn {χ β₂ δ₂ a₃ c₃ : ℝ}
     (h1 : rad1 χ = 0) (h2t : tan2 χ β₂ = 0) (h2r : rad2 χ β₂ δ₂ = 0)
     (h3r : rad3 χ β₂ δ₂ a₃ c₃ = 0) (h3t : tan3 χ β₂ δ₂ a₃ c₃ = 0) :

@@ -112,4 +112,15 @@ theorem diffusive_no_real_wave (M n0 V2 Kn k ω : ℝ)
   · have := congrArg Complex.im h
     simpa using this
 
+/-- **확산형의 근은 0 또는 순허수다.** 0이 아닌 모드를 갖는 복소 ω는 ω = 0이거나
+ω = −i M n₀ k² (V″ + K_n k²) 이다. 곧 확산형에는 감쇠(또는 증폭)만 있고 진동하는 전파가 없다. -/
+theorem diffusive_roots (M n0 V2 Kn k : ℝ) (ω : ℂ)
+    (hmode : ∃ v : Fin 2 → ℂ, v ≠ 0 ∧ diffusiveMatrix M n0 V2 Kn k ω *ᵥ v = 0) :
+    ω = 0 ∨ ω = -I * ((M * n0 * k ^ 2 * (V2 + Kn * k ^ 2) : ℝ) : ℂ) := by
+  rw [Matrix.exists_mulVec_eq_zero_iff, diffusiveMatrix, Matrix.det_fin_two_of] at hmode
+  simp only [zero_mul, sub_zero] at hmode
+  rcases mul_eq_zero.mp hmode with h | h
+  · right; linear_combination I * h + ω * I_sq
+  · left; linear_combination I * h + ω * I_sq
+
 end SaltLean.Dispersion
