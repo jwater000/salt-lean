@@ -45,3 +45,11 @@
   - (P2) 정적 상태장의 에너지는 접선 영벡터 수축에 0을 준다.
 
 따라서 이 저장소가 보이는 것은 「이 가정 아래 계수가 유일하다」이다. 계량이 자연을 맞게 그리는지는 관측이 가린다.
+
+## 이용 조건
+
+이 저장소의 코드와 문서는 [Apache License 2.0](LICENSE)으로 공개한다. 고쳐 쓰고 다시 배포할 수 있다. 그때는 저작권 표시와 `NOTICE`를 남기고, 고친 파일에는 고쳤다는 사실을 적어야 한다.
+
+『물리학에 시공간은 없다』의 본문과 SALT 논문에는 이 조건이 적용되지 않는다.
+
+Licensed under the Apache License, Version 2.0. The book and the SALT papers are not covered.
